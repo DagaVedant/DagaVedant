@@ -3,6 +3,7 @@
 import json
 import os
 import urllib.request
+from collections import Counter
 from html import escape
 
 USER = "DagaVedant"
@@ -34,7 +35,7 @@ def grade(commits, prs, issues, reviews, stars, followers):
 
 
 def merged_elsewhere():
-    """Public pull requests merged into other people's repositories."""
+    """Merged public pull requests per repository owned by someone else."""
     query = """query($q: String!, $after: String) {
       search(type: ISSUE, query: $q, first: 100, after: $after) {
         pageInfo { hasNextPage endCursor }
@@ -44,7 +45,7 @@ def merged_elsewhere():
         page = gql(query, q=f"author:{USER} is:pr is:merged is:public -user:{USER}", after=after)["search"]
         repos += [n["repository"]["nameWithOwner"] for n in page["nodes"]]
         if not page["pageInfo"]["hasNextPage"]:
-            return len(repos), len(set(repos))
+            return Counter(repos).most_common()
         after = page["pageInfo"]["endCursor"]
 
 
@@ -95,6 +96,57 @@ def write_readme(table):
         f.write(head + start + nl + table.replace("\n", nl) + nl + end + tail)
 
 
+MERGE_ICON = ("M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 "
+              "7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 "
+              "0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z")
+
+
+def card(projects, merged, letter, footer, langs, rows=7):
+    """SVG led by the projects with merged pull requests. 600 wide so text stays readable when scaled down."""
+    ink, muted, line, purple = "#e6edf3", "#9198a1", "#30363d", "#a371f7"
+
+    def text(x, y, size, fill, body, weight=400, anchor="start"):
+        return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
+                f'text-anchor="{anchor}">{body}</text>')
+
+    shown, rest = projects[:rows], projects[rows:]
+    out = [text(28, 48, 24, ink, f"Merged into {len(projects)} projects", 600),
+           text(28, 76, 17, muted, f"{merged} pull requests merged"),
+           text(572, 48, 17, muted, f'Grade <tspan fill="{ink}" font-weight="600">{letter}</tspan>', anchor="end"),
+           f'<path d="M28 96H572" stroke="{line}"/>']
+    y = 128
+    for name, count in shown:
+        out += [f'<path transform="translate(28 {y - 14})" fill="{purple}" d="{MERGE_ICON}"/>',
+                text(56, y, 18, ink, escape(name)),
+                text(572, y, 18, ink, count, 600, "end")]
+        y += 32
+    if rest:
+        out.append(text(56, y, 17, muted, f"{len(rest)} more in the list below"))
+        y += 32
+    out.append(f'<path d="M28 {y - 8}H572" stroke="{line}"/>')
+    y += 24
+    out += [text(x, y, 17, muted, f'<tspan fill="{ink}" font-weight="600">{v:,}</tspan> {label}')
+            for x, (v, label) in zip((28, 316), footer)]
+    y += 22
+    # languages stay grey so the projects lead
+    x = 28.0
+    for (_, share), grey in zip(langs, ["#8b949e", "#6e7681", "#545d68", "#3d444d"]):
+        out.append(f'<rect x="{x:.1f}" y="{y}" width="{max(544 * share - 2, 0):.1f}" height="6" fill="{grey}"/>')
+        x += 544 * share
+    out.append(f'<rect x="{x:.1f}" y="{y}" width="{max(572 - x, 0):.1f}" height="6" fill="#262c36"/>')
+    y += 32
+    names = [f'{escape(n.replace("Jupyter Notebook", "Jupyter"))} {100 * share:.0f}%' for n, share in langs]
+    out.append(text(28, y, 16, muted, "".join(f'<tspan dx="{18 if i else 0}">{n}</tspan>' for i, n in enumerate(names))))
+    height = y + 24
+    summary = ", ".join(f"{n} {c}" for n, c in shown)
+    head = ('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="{h}" viewBox="0 0 600 {h}" '
+            'font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" role="img">'
+            ).format(h=height)
+    frame = [head, f"<title>{merged} pull requests merged into {len(projects)} projects: {escape(summary)}</title>",
+             f'<rect x="0.5" y="0.5" width="599" height="{height - 1}" rx="12" fill="#0d1117" stroke="{line}"/>']
+    return "\n".join(frame + out + ["</svg>"]) + "\n"
+
+
 def main():
     u = gql("""query($u: String!) { user(login: $u) {
       followers { totalCount }
@@ -111,65 +163,24 @@ def main():
     letter, top = grade(commits, u["pullRequests"]["totalCount"], u["issues"]["totalCount"],
                         u["contributionsCollection"]["totalPullRequestReviewContributions"],
                         stars, u["followers"]["totalCount"])
-    merged, merged_repos = merged_elsewhere()
+    projects = merged_elsewhere()
+    merged = sum(n for _, n in projects)
 
-    big = [("projects merged into", merged_repos), ("PRs merged upstream", merged),
-           ("pull requests opened", u["pullRequests"]["totalCount"])]
-    small = [("commits this year", commits), ("issues opened", u["issues"]["totalCount"]),
-             ("public repos", u["repositories"]["totalCount"]), ("stars", stars)]
-
-    sizes, colors = {}, {}
+    sizes = {}
     for r in repos:
         for e in r["languages"]["edges"]:
-            name = e["node"]["name"]
-            sizes[name] = sizes.get(name, 0) + e["size"]
-            colors[name] = e["node"]["color"] or "#8b949e"
-    langs = sorted(sizes, key=sizes.get, reverse=True)[:6]
-    total = sum(sizes[n] for n in langs) or 1
-
-    def text(x, y, size, fill, body, weight=400, anchor="start", extra=""):
-        return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
-                f'text-anchor="{anchor}"{extra}>{body}</text>')
-
-    ink, muted, line, accent = "#e6edf3", "#8b949e", "#30363d", "#58a6ff"
-    summary = ", ".join(f"{v} {k}" for k, v in big + small)
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" '
-           'font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" role="img">',
-           f"<title>GitHub stats: grade {letter}, {summary}</title>",
-           f'<rect x="0.5" y="0.5" width="839" height="319" rx="12" fill="#0d1117" stroke="{line}"/>',
-           f'<circle cx="104" cy="96" r="56" fill="none" stroke="#21262d" stroke-width="7"/>',
-           f'<circle cx="104" cy="96" r="56" fill="none" stroke="{accent}" stroke-width="7" stroke-linecap="round" '
-           f'pathLength="100" stroke-dasharray="{100 - top:.1f} 100" transform="rotate(-90 104 96)"/>',
-           text(104, 109, 38, ink, letter, 700, "middle"),
-           text(104, 176, 12, muted, "overall grade", anchor="middle")]
-    for i, (label, value) in enumerate(big):
-        x = 220 + i * 200
-        out += [text(x, 96, 44, ink, f"{value:,}", 600), text(x, 122, 13, muted, label)]
-    out.append(f'<path d="M220 142H808" stroke="{line}"/>')
-    for i, (label, value) in enumerate(small):
-        x = 220 + i * 150
-        out += [text(x, 172, 20, ink, f"{value:,}", 600), text(x, 192, 12, muted, label)]
-
-    out.append('<clipPath id="bar"><rect x="32" y="226" width="776" height="10" rx="5"/></clipPath>'
-               '<g clip-path="url(#bar)">')
-    x = 32.0
-    for name in langs:
-        w = 776 * sizes[name] / total
-        out.append(f'<rect x="{x:.1f}" y="226" width="{w:.1f}" height="10" fill="{colors[name]}"/>')
-        x += w
-    out.append("</g>")
-    for i, name in enumerate(langs):
-        lx, ly = 32 + (i % 3) * 270, 266 + (i // 3) * 26
-        share = f'<tspan dx="8" fill="{muted}">{100 * sizes[name] / total:.1f}%</tspan>'
-        out += [f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{colors[name]}"/>',
-                text(lx + 18, ly, 13, ink, escape(name) + share)]
-    out.append("</svg>")
+            sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
+    total = sum(sizes.values()) or 1
+    langs = sorted(sizes, key=sizes.get, reverse=True)[:4]
+    footer = [(commits, "commits this year"), (u["issues"]["totalCount"], "issues opened")]
+    svg = card(projects, merged, letter, footer, [(n, sizes[n] / total) for n in langs])
     with open("stats.svg", "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(out) + "\n")
+        f.write(svg)
     write_readme(contributions())
-    print(letter, round(top, 1), big, small, langs)
+    print(letter, round(top, 1), projects, footer, langs)
 
 
 if __name__ == "__main__":
+    assert "1 more in the list below" in card([("a/b", 2), ("c/d", 1)], 3, "B", [], [], rows=1)
     assert grade(0, 0, 0, 0, 0, 0)[0] == "C" and grade(10**6, 10**6, 10**6, 10**6, 10**6, 10**6)[0] == "S"
     main()

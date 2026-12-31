@@ -138,7 +138,7 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 ## GitHub Stats
 
 <p align="center">
-  <img src="stats.svg" width="100%" alt="GitHub stats: overall grade, open source contributions and top languages">
+  <img src="stats.svg" width="600" alt="Projects my pull requests were merged into, grade and top languages">
 </p>
 
 ---
