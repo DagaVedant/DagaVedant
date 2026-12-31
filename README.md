@@ -50,11 +50,31 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 
 ---
 
+## Open Source Contributions
+
+<!-- contributions:start -->
+| Repository | Merged PRs | Open PRs | Issues |
+|---|---|---|---|
+| [Signify5/Sign-app](https://github.com/Signify5/Sign-app) | [#1](https://github.com/Signify5/Sign-app/pull/1) [#2](https://github.com/Signify5/Sign-app/pull/2) [#3](https://github.com/Signify5/Sign-app/pull/3) [#5](https://github.com/Signify5/Sign-app/pull/5) [#16](https://github.com/Signify5/Sign-app/pull/16) | - | - |
+| [soxoj/maigret](https://github.com/soxoj/maigret) | [#4027](https://github.com/soxoj/maigret/pull/4027) [#4035](https://github.com/soxoj/maigret/pull/4035) [#4037](https://github.com/soxoj/maigret/pull/4037) | [#4025](https://github.com/soxoj/maigret/pull/4025) [#4029](https://github.com/soxoj/maigret/pull/4029) [#4039](https://github.com/soxoj/maigret/pull/4039) [#4070](https://github.com/soxoj/maigret/pull/4070) | [#4026](https://github.com/soxoj/maigret/issues/4026) [#4028](https://github.com/soxoj/maigret/issues/4028) [#4034](https://github.com/soxoj/maigret/issues/4034) [#4036](https://github.com/soxoj/maigret/issues/4036) [#4038](https://github.com/soxoj/maigret/issues/4038) |
+| [nicolargo/glances](https://github.com/nicolargo/glances) | [#4077](https://github.com/nicolargo/glances/pull/4077) [#4082](https://github.com/nicolargo/glances/pull/4082) [#4089](https://github.com/nicolargo/glances/pull/4089) | [#4080](https://github.com/nicolargo/glances/pull/4080) [#4084](https://github.com/nicolargo/glances/pull/4084) [#4091](https://github.com/nicolargo/glances/pull/4091) | [#4076](https://github.com/nicolargo/glances/issues/4076) [#4079](https://github.com/nicolargo/glances/issues/4079) [#4081](https://github.com/nicolargo/glances/issues/4081) [#4083](https://github.com/nicolargo/glances/issues/4083) [#4088](https://github.com/nicolargo/glances/issues/4088) [#4090](https://github.com/nicolargo/glances/issues/4090) |
+| [apache/caldera](https://github.com/apache/caldera) | [#3493](https://github.com/apache/caldera/pull/3493) [#3496](https://github.com/apache/caldera/pull/3496) | - | [#3495](https://github.com/apache/caldera/issues/3495) [#3503](https://github.com/apache/caldera/issues/3503) [#3505](https://github.com/apache/caldera/issues/3505) [#3507](https://github.com/apache/caldera/issues/3507) [#3509](https://github.com/apache/caldera/issues/3509) [#3511](https://github.com/apache/caldera/issues/3511) [#3513](https://github.com/apache/caldera/issues/3513) [#3515](https://github.com/apache/caldera/issues/3515) [#3517](https://github.com/apache/caldera/issues/3517) [#3519](https://github.com/apache/caldera/issues/3519) [#3521](https://github.com/apache/caldera/issues/3521) [#3523](https://github.com/apache/caldera/issues/3523) [#3525](https://github.com/apache/caldera/issues/3525) [#3527](https://github.com/apache/caldera/issues/3527) [#3529](https://github.com/apache/caldera/issues/3529) |
+| [jesdga95/basalt](https://github.com/jesdga95/basalt) | [#5126](https://github.com/jesdga95/basalt/pull/5126) [#5678](https://github.com/jesdga95/basalt/pull/5678) | - | [#5125](https://github.com/jesdga95/basalt/issues/5125) |
+| [caronc/apprise](https://github.com/caronc/apprise) | [#2143](https://github.com/caronc/apprise/pull/2143) | [#2127](https://github.com/caronc/apprise/pull/2127) [#2132](https://github.com/caronc/apprise/pull/2132) [#2134](https://github.com/caronc/apprise/pull/2134) [#2136](https://github.com/caronc/apprise/pull/2136) [#2138](https://github.com/caronc/apprise/pull/2138) [#2141](https://github.com/caronc/apprise/pull/2141) | [#2126](https://github.com/caronc/apprise/issues/2126) [#2128](https://github.com/caronc/apprise/issues/2128) [#2131](https://github.com/caronc/apprise/issues/2131) [#2133](https://github.com/caronc/apprise/issues/2133) [#2135](https://github.com/caronc/apprise/issues/2135) [#2137](https://github.com/caronc/apprise/issues/2137) [#2140](https://github.com/caronc/apprise/issues/2140) [#2142](https://github.com/caronc/apprise/issues/2142) |
+| [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) | [#8755](https://github.com/mitmproxy/mitmproxy/pull/8755) | [#8791](https://github.com/mitmproxy/mitmproxy/pull/8791) [#8793](https://github.com/mitmproxy/mitmproxy/pull/8793) [#8795](https://github.com/mitmproxy/mitmproxy/pull/8795) [#8797](https://github.com/mitmproxy/mitmproxy/pull/8797) | [#8754](https://github.com/mitmproxy/mitmproxy/issues/8754) [#8790](https://github.com/mitmproxy/mitmproxy/issues/8790) [#8792](https://github.com/mitmproxy/mitmproxy/issues/8792) [#8794](https://github.com/mitmproxy/mitmproxy/issues/8794) [#8796](https://github.com/mitmproxy/mitmproxy/issues/8796) [#8798](https://github.com/mitmproxy/mitmproxy/issues/8798) |
+| [sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) | - | [#3413](https://github.com/sherlock-project/sherlock/pull/3413) [#3414](https://github.com/sherlock-project/sherlock/pull/3414) [#3464](https://github.com/sherlock-project/sherlock/pull/3464) [#3475](https://github.com/sherlock-project/sherlock/pull/3475) | [#3463](https://github.com/sherlock-project/sherlock/issues/3463) |
+| [dask/dask](https://github.com/dask/dask) | - | [#12968](https://github.com/dask/dask/pull/12968) | - |
+| [honojs/hono](https://github.com/honojs/hono) | - | - | [#5813](https://github.com/honojs/hono/issues/5813) [#5814](https://github.com/honojs/hono/issues/5814) [#5815](https://github.com/honojs/hono/issues/5815) |
+| [locustio/locust](https://github.com/locustio/locust) | - | - | [#3711](https://github.com/locustio/locust/issues/3711) |
+| [mageofshan/tsar_2026_FIRSTAGE](https://github.com/mageofshan/tsar_2026_FIRSTAGE) | - | - | [#22](https://github.com/mageofshan/tsar_2026_FIRSTAGE/issues/22) |
+<!-- contributions:end -->
+
+---
+
 ## GitHub Stats
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=DagaVedant&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub stats">
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=DagaVedant&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top languages">
+  <img src="stats.svg" width="495" alt="GitHub stats: overall grade, open source contributions and top languages">
 </p>
 
 ---
