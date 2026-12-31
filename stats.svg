@@ -27,7 +27,7 @@
 <text x="56" y="320" font-size="18" font-weight="400" fill="#e6edf3" text-anchor="start">mitmproxy/mitmproxy</text>
 <text x="572" y="320" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="end">1</text>
 <path d="M28 344H572" stroke="#30363d"/>
-<text x="28" y="376" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start"><tspan fill="#e6edf3" font-weight="600">2,395</tspan> commits this year</text>
+<text x="28" y="376" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start"><tspan fill="#e6edf3" font-weight="600">2,396</tspan> commits this year</text>
 <text x="316" y="376" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start"><tspan fill="#e6edf3" font-weight="600">219</tspan> issues opened</text>
 <rect x="28.0" y="398" width="219.7" height="6" fill="#8b949e"/>
 <rect x="249.7" y="398" width="89.5" height="6" fill="#6e7681"/>
