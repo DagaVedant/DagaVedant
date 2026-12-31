@@ -101,7 +101,7 @@ MERGE_ICON = ("M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.
               "0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z")
 
 
-def card(projects, merged, letter, footer, langs, rows=7):
+def card(projects, merged, letter, score, footer, langs, rows=7):
     """SVG led by the projects with merged pull requests. 600 wide so text stays readable when scaled down."""
     ink, muted, line, purple = "#e6edf3", "#9198a1", "#30363d", "#a371f7"
 
@@ -110,11 +110,22 @@ def card(projects, merged, letter, footer, langs, rows=7):
                 f'text-anchor="{anchor}">{body}</text>')
 
     shown, rest = projects[:rows], projects[rows:]
-    out = [text(28, 48, 24, ink, f"Merged into {len(projects)} projects", 600),
-           text(28, 76, 17, muted, f"{merged} pull requests merged"),
-           text(572, 48, 17, muted, f'Grade <tspan fill="{ink}" font-weight="600">{letter}</tspan>', anchor="end"),
-           f'<path d="M28 96H572" stroke="{line}"/>']
-    y = 128
+    # the ring and the language bar fill up each time the card is loaded
+    style = (f"<style>@keyframes fill{{from{{stroke-dashoffset:{score:.1f}}}}}"
+             "@keyframes grow{from{transform:scaleX(0)}}@keyframes show{from{opacity:0}}"
+             ".ring{animation:fill 1.6s .2s ease-out both}.letter{animation:show .8s .6s both}"
+             ".bar{transform-origin:28px 0;animation:grow 1.4s .2s ease-out both}"
+             "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>")
+    out = [style,
+           text(28, 72, 26, ink, f"Merged into {len(projects)} projects", 600),
+           text(28, 104, 17, muted, f"{merged} pull requests merged"),
+           '<circle cx="498" cy="92" r="66" fill="none" stroke="#21262d" stroke-width="10"/>',
+           f'<circle class="ring" cx="498" cy="92" r="66" fill="none" stroke="#58a6ff" stroke-width="10" '
+           f'stroke-linecap="round" pathLength="100" stroke-dasharray="{score:.1f} 100" transform="rotate(-90 498 92)"/>',
+           f'<text class="letter" x="498" y="116" font-size="68" font-weight="700" fill="{ink}" '
+           f'text-anchor="middle">{letter}</text>',
+           f'<path d="M28 180H572" stroke="{line}"/>']
+    y = 212
     for name, count in shown:
         out += [f'<path transform="translate(28 {y - 14})" fill="{purple}" d="{MERGE_ICON}"/>',
                 text(56, y, 18, ink, escape(name)),
@@ -128,15 +139,21 @@ def card(projects, merged, letter, footer, langs, rows=7):
     out += [text(x, y, 17, muted, f'<tspan fill="{ink}" font-weight="600">{v:,}</tspan> {label}')
             for x, (v, label) in zip((28, 316), footer)]
     y += 22
-    # languages stay grey so the projects lead
     x = 28.0
-    for (_, share), grey in zip(langs, ["#8b949e", "#6e7681", "#545d68", "#3d444d"]):
-        out.append(f'<rect x="{x:.1f}" y="{y}" width="{max(544 * share - 2, 0):.1f}" height="6" fill="{grey}"/>')
-        x += 544 * share
-    out.append(f'<rect x="{x:.1f}" y="{y}" width="{max(572 - x, 0):.1f}" height="6" fill="#262c36"/>')
-    y += 32
-    names = [f'{escape(n.replace("Jupyter Notebook", "Jupyter"))} {100 * share:.0f}%' for n, share in langs]
-    out.append(text(28, y, 16, muted, "".join(f'<tspan dx="{18 if i else 0}">{n}</tspan>' for i, n in enumerate(names))))
+    out.append('<clipPath id="langs"><rect x="28" y="{0}" width="544" height="10" rx="5"/></clipPath>'
+               '<g clip-path="url(#langs)"><g class="bar">'.format(y))
+    total = sum(share for _, share, _ in langs) or 1
+    for _, share, color in langs:
+        out.append(f'<rect x="{x:.1f}" y="{y}" width="{544 * share / total:.1f}" height="10" fill="{color}"/>')
+        x += 544 * share / total
+    out.append("</g></g>")
+    y += 40
+    for i, (name, share, color) in enumerate(langs):
+        lx, ly = 28 + (i % 3) * 184, y + (i // 3) * 28
+        label = escape(name.replace("Jupyter Notebook", "Jupyter"))
+        out += [f'<circle cx="{lx + 6}" cy="{ly - 5}" r="6" fill="{color}"/>',
+                text(lx + 20, ly, 16, ink, f'{label} <tspan fill="{muted}">{100 * share:.0f}%</tspan>')]
+    y += 28 * ((len(langs) - 1) // 3) if langs else 0
     height = y + 24
     summary = ", ".join(f"{n} {c}" for n, c in shown)
     head = ('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="{h}" viewBox="0 0 600 {h}" '
@@ -166,14 +183,16 @@ def main():
     projects = merged_elsewhere()
     merged = sum(n for _, n in projects)
 
-    sizes = {}
+    sizes, colors = {}, {}
     for r in repos:
         for e in r["languages"]["edges"]:
-            sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
+            name = e["node"]["name"]
+            sizes[name] = sizes.get(name, 0) + e["size"]
+            colors[name] = e["node"]["color"] or "#8b949e"
     total = sum(sizes.values()) or 1
-    langs = sorted(sizes, key=sizes.get, reverse=True)[:4]
+    langs = sorted(sizes, key=sizes.get, reverse=True)[:6]
     footer = [(commits, "commits this year"), (u["issues"]["totalCount"], "issues opened")]
-    svg = card(projects, merged, letter, footer, [(n, sizes[n] / total) for n in langs])
+    svg = card(projects, merged, letter, 100 - top, footer, [(n, sizes[n] / total, colors[n]) for n in langs])
     with open("stats.svg", "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     write_readme(contributions())
@@ -181,6 +200,6 @@ def main():
 
 
 if __name__ == "__main__":
-    assert "1 more in the list below" in card([("a/b", 2), ("c/d", 1)], 3, "B", [], [], rows=1)
+    assert "1 more in the list below" in card([("a/b", 2), ("c/d", 1)], 3, "B", 47.0, [], [], rows=1)
     assert grade(0, 0, 0, 0, 0, 0)[0] == "C" and grade(10**6, 10**6, 10**6, 10**6, 10**6, 10**6)[0] == "S"
     main()
