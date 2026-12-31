@@ -71,11 +71,17 @@ def contributions():
         if not page["pageInfo"]["hasNextPage"]:
             break
         after = page["pageInfo"]["endCursor"]
-    rows = sorted(repos.items(), key=lambda r: (-len(r[1][0]), -len(r[1][1]), r[0].lower()))
-    return "\n".join(
-        ["| Repository | Merged PRs | Open PRs | Issues |", "|---|---|---|---|"]
-        + [f"| [{name}](https://github.com/{name}) | " + " | ".join(" ".join(c) or "-" for c in cols) + " |"
-           for name, cols in rows])
+    order = sorted(repos.items(), key=lambda r: (-len(r[1][0]), -len(r[1][1]), r[0].lower()))
+    out = ["| Project | Merged | Open | Issues |", "|:--|--:|--:|--:|"]
+    out += [f"| [{name}](https://github.com/{name}) | " + " | ".join(str(len(c)) if c else "-" for c in cols) + " |"
+            for name, cols in order]
+    out += ["", "<details>", "<summary>Every PR and issue number</summary>", ""]
+    for name, cols in order:
+        out += [f"**{name}**", ""]
+        out += [f"- {label}: " + ", ".join(c)
+                for label, c in zip(["Merged PRs", "Open PRs", "Issues"], cols) if c]
+        out.append("")
+    return "\n".join(out + ["</details>"])
 
 
 def write_readme(table):
@@ -107,13 +113,10 @@ def main():
                         stars, u["followers"]["totalCount"])
     merged, merged_repos = merged_elsewhere()
 
-    rows = [("Open source projects with a merged PR", merged_repos),
-            ("PRs merged into other projects", merged),
-            ("Pull requests opened", u["pullRequests"]["totalCount"]),
-            ("Issues opened", u["issues"]["totalCount"]),
-            ("Commits in the last year", commits),
-            ("Public repos (not forks)", u["repositories"]["totalCount"]),
-            ("Stars earned", stars)]
+    big = [("projects merged into", merged_repos), ("PRs merged upstream", merged),
+           ("pull requests opened", u["pullRequests"]["totalCount"])]
+    small = [("commits this year", commits), ("issues opened", u["issues"]["totalCount"]),
+             ("public repos", u["repositories"]["totalCount"]), ("stars", stars)]
 
     sizes, colors = {}, {}
     for r in repos:
@@ -124,36 +127,47 @@ def main():
     langs = sorted(sizes, key=sizes.get, reverse=True)[:6]
     total = sum(sizes[n] for n in langs) or 1
 
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="495" height="330" viewBox="0 0 495 330" '
-           'font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" role="img">',
-           f"<title>GitHub stats: grade {letter}, "
-           + ", ".join(f"{escape(k)} {v}" for k, v in rows) + "</title>",
-           '<rect width="495" height="330" rx="6" fill="#1a1b27"/>',
-           '<text x="25" y="36" font-size="18" font-weight="600" fill="#70a5fd">GitHub stats</text>']
-    for i, (label, value) in enumerate(rows):
-        y = 70 + i * 25
-        out.append(f'<text x="25" y="{y}" font-size="14" fill="#a9b1d6">{escape(label)}</text>'
-                   f'<text x="340" y="{y}" font-size="14" font-weight="600" fill="#c0caf5" '
-                   f'text-anchor="end">{value:,}</text>')
-    out.append('<circle cx="420" cy="134" r="46" fill="none" stroke="#2f334d" stroke-width="6"/>'
-               f'<circle cx="420" cy="134" r="46" fill="none" stroke="#70a5fd" stroke-width="6" '
-               f'pathLength="100" stroke-dasharray="{100 - top:.1f} 100" transform="rotate(-90 420 134)"/>'
-               f'<text x="420" y="145" font-size="30" font-weight="700" fill="#c0caf5" text-anchor="middle">{letter}</text>'
-               '<text x="420" y="204" font-size="12" fill="#a9b1d6" text-anchor="middle">Overall grade</text>')
-    x = 25.0
-    for i, name in enumerate(langs):
-        w = 445 * sizes[name] / total
-        out.append(f'<rect x="{x:.1f}" y="255" width="{w:.1f}" height="8" fill="{colors[name]}"/>')
+    def text(x, y, size, fill, body, weight=400, anchor="start", extra=""):
+        return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
+                f'text-anchor="{anchor}"{extra}>{body}</text>')
+
+    ink, muted, line, accent = "#e6edf3", "#8b949e", "#30363d", "#58a6ff"
+    summary = ", ".join(f"{v} {k}" for k, v in big + small)
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" '
+           'font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" role="img">',
+           f"<title>GitHub stats: grade {letter}, {summary}</title>",
+           f'<rect x="0.5" y="0.5" width="839" height="319" rx="12" fill="#0d1117" stroke="{line}"/>',
+           f'<circle cx="104" cy="96" r="56" fill="none" stroke="#21262d" stroke-width="7"/>',
+           f'<circle cx="104" cy="96" r="56" fill="none" stroke="{accent}" stroke-width="7" stroke-linecap="round" '
+           f'pathLength="100" stroke-dasharray="{100 - top:.1f} 100" transform="rotate(-90 104 96)"/>',
+           text(104, 109, 38, ink, letter, 700, "middle"),
+           text(104, 176, 12, muted, "overall grade", anchor="middle")]
+    for i, (label, value) in enumerate(big):
+        x = 220 + i * 200
+        out += [text(x, 96, 44, ink, f"{value:,}", 600), text(x, 122, 13, muted, label)]
+    out.append(f'<path d="M220 142H808" stroke="{line}"/>')
+    for i, (label, value) in enumerate(small):
+        x = 220 + i * 150
+        out += [text(x, 172, 20, ink, f"{value:,}", 600), text(x, 192, 12, muted, label)]
+
+    out.append('<clipPath id="bar"><rect x="32" y="226" width="776" height="10" rx="5"/></clipPath>'
+               '<g clip-path="url(#bar)">')
+    x = 32.0
+    for name in langs:
+        w = 776 * sizes[name] / total
+        out.append(f'<rect x="{x:.1f}" y="226" width="{w:.1f}" height="10" fill="{colors[name]}"/>')
         x += w
-        lx, ly = 25 + (i % 3) * 155, 288 + (i // 3) * 22
-        out.append(f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{colors[name]}"/>'
-                   f'<text x="{lx + 16}" y="{ly}" font-size="12" fill="#a9b1d6">'
-                   f"{escape(name)} {100 * sizes[name] / total:.1f}%</text>")
+    out.append("</g>")
+    for i, name in enumerate(langs):
+        lx, ly = 32 + (i % 3) * 270, 266 + (i // 3) * 26
+        share = f'<tspan dx="8" fill="{muted}">{100 * sizes[name] / total:.1f}%</tspan>'
+        out += [f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{colors[name]}"/>',
+                text(lx + 18, ly, 13, ink, escape(name) + share)]
     out.append("</svg>")
     with open("stats.svg", "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out) + "\n")
     write_readme(contributions())
-    print(letter, round(top, 1), rows, langs)
+    print(letter, round(top, 1), big, small, langs)
 
 
 if __name__ == "__main__":
