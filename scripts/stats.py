@@ -171,7 +171,8 @@ def main():
       followers { totalCount }
       pullRequests { totalCount }
       issues { totalCount }
-      contributionsCollection { totalCommitContributions totalPullRequestReviewContributions }
+      contributionsCollection { totalCommitContributions totalPullRequestReviewContributions
+        contributionCalendar { totalContributions } }
       repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
         totalCount
         nodes { stargazerCount languages(first: 10) { edges { size node { name color } } } } } } }""",
@@ -193,7 +194,9 @@ def main():
             colors[name] = e["node"]["color"] or "#8b949e"
     total = sum(sizes.values()) or 1
     langs = sorted(sizes, key=sizes.get, reverse=True)[:6]
-    footer = [(commits, "commits this year"), (u["issues"]["totalCount"], "issues opened")]
+    # the same total as the activity chart on the profile
+    total_year = u["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+    footer = [(total_year, "contributions this year"), (u["issues"]["totalCount"], "issues opened")]
     svg = card(projects, merged, letter, 100 - top, footer, [(n, sizes[n] / total, colors[n]) for n in langs])
     with open("stats.svg", "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
