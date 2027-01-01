@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="574" viewBox="0 0 600 574" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" role="img">
-<title>25 pull requests merged into 7 projects: soxoj/maigret 5, nicolargo/glances 5, Signify5/Sign-app 5, caronc/apprise 4, jesdga95/basalt 2, mitmproxy/mitmproxy 2, apache/caldera 2</title>
+<title>26 pull requests merged into 7 projects: soxoj/maigret 6, nicolargo/glances 5, Signify5/Sign-app 5, caronc/apprise 4, jesdga95/basalt 2, mitmproxy/mitmproxy 2, apache/caldera 2</title>
 <rect x="0.5" y="0.5" width="599" height="573" rx="12" fill="#0d1117" stroke="#30363d"/>
 <style>@keyframes fill{from{stroke-dashoffset:47.4}}@keyframes grow{from{transform:scaleX(0)}}@keyframes show{from{opacity:0}}.ring{animation:fill 1.6s .2s ease-out both}.letter{animation:show .8s .6s both}.bar{transform-origin:28px 0;animation:grow 1.4s .2s ease-out both}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <text x="28" y="72" font-size="26" font-weight="600" fill="#e6edf3" text-anchor="start">Merged into 7 projects</text>
-<text x="28" y="104" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start">25 pull requests merged</text>
+<text x="28" y="104" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start">26 pull requests merged</text>
 <circle cx="498" cy="92" r="66" fill="none" stroke="#21262d" stroke-width="10"/>
 <circle class="ring" cx="498" cy="92" r="66" fill="none" stroke="#58a6ff" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="47.4 100" transform="rotate(-90 498 92)"/>
 <text class="letter" x="498" y="116" font-size="68" font-weight="700" fill="#e6edf3" text-anchor="middle">B</text>
 <path d="M28 180H572" stroke="#30363d"/>
 <path transform="translate(28 198)" fill="#a371f7" d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/>
 <text x="56" y="212" font-size="18" font-weight="400" fill="#e6edf3" text-anchor="start">soxoj/maigret</text>
-<text x="572" y="212" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="end">5</text>
+<text x="572" y="212" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="end">6</text>
 <path transform="translate(28 230)" fill="#a371f7" d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/>
 <text x="56" y="244" font-size="18" font-weight="400" fill="#e6edf3" text-anchor="start">nicolargo/glances</text>
 <text x="572" y="244" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="end">5</text>
@@ -30,7 +30,7 @@
 <text x="56" y="404" font-size="18" font-weight="400" fill="#e6edf3" text-anchor="start">apache/caldera</text>
 <text x="572" y="404" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="end">2</text>
 <path d="M28 428H572" stroke="#30363d"/>
-<text x="28" y="460" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start"><tspan fill="#e6edf3" font-weight="600">2,408</tspan> commits this year</text>
+<text x="28" y="460" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start"><tspan fill="#e6edf3" font-weight="600">3,009</tspan> contributions this year</text>
 <text x="316" y="460" font-size="17" font-weight="400" fill="#9198a1" text-anchor="start"><tspan fill="#e6edf3" font-weight="600">219</tspan> issues opened</text>
 <clipPath id="langs"><rect x="28" y="482" width="544" height="10" rx="5"/></clipPath><g clip-path="url(#langs)"><g class="bar">
 <rect x="28.0" y="482" width="236.5" height="10" fill="#3178c6"/>

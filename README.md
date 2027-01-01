@@ -55,7 +55,7 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 <!-- contributions:start -->
 | Project | Merged | Open | Issues |
 |:--|--:|--:|--:|
-| [soxoj/maigret](https://github.com/soxoj/maigret) | 5 | 2 | 5 |
+| [soxoj/maigret](https://github.com/soxoj/maigret) | 6 | 1 | 5 |
 | [nicolargo/glances](https://github.com/nicolargo/glances) | 5 | 1 | 6 |
 | [Signify5/Sign-app](https://github.com/Signify5/Sign-app) | 5 | - | - |
 | [caronc/apprise](https://github.com/caronc/apprise) | 4 | 3 | 8 |
@@ -74,8 +74,8 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 
 **soxoj/maigret**
 
-- Merged PRs: [#4027](https://github.com/soxoj/maigret/pull/4027), [#4029](https://github.com/soxoj/maigret/pull/4029), [#4035](https://github.com/soxoj/maigret/pull/4035), [#4037](https://github.com/soxoj/maigret/pull/4037), [#4070](https://github.com/soxoj/maigret/pull/4070)
-- Open PRs: [#4025](https://github.com/soxoj/maigret/pull/4025), [#4039](https://github.com/soxoj/maigret/pull/4039)
+- Merged PRs: [#4025](https://github.com/soxoj/maigret/pull/4025), [#4027](https://github.com/soxoj/maigret/pull/4027), [#4029](https://github.com/soxoj/maigret/pull/4029), [#4035](https://github.com/soxoj/maigret/pull/4035), [#4037](https://github.com/soxoj/maigret/pull/4037), [#4070](https://github.com/soxoj/maigret/pull/4070)
+- Open PRs: [#4039](https://github.com/soxoj/maigret/pull/4039)
 - Issues: [#4026](https://github.com/soxoj/maigret/issues/4026), [#4028](https://github.com/soxoj/maigret/issues/4028), [#4034](https://github.com/soxoj/maigret/issues/4034), [#4036](https://github.com/soxoj/maigret/issues/4036), [#4038](https://github.com/soxoj/maigret/issues/4038)
 
 **nicolargo/glances**
