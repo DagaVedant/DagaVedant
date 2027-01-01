@@ -5,6 +5,7 @@ import os
 import re
 import urllib.request
 from collections import Counter
+from datetime import datetime, timezone
 from html import escape
 
 USER = "DagaVedant"
@@ -138,8 +139,10 @@ def card(projects, merged, letter, score, footer, langs, rows=7):
         y += 32
     out.append(f'<path d="M28 {y - 8}H572" stroke="{line}"/>')
     y += 24
-    out += [text(x, y, 17, muted, f'<tspan fill="{ink}" font-weight="600">{v:,}</tspan> {label}')
-            for x, (v, label) in zip((28, 316), footer)]
+    for i, (v, label) in enumerate(footer):  # two to a row
+        out.append(text((28, 316)[i % 2], y + (i // 2) * 28, 17, muted,
+                        f'<tspan fill="{ink}" font-weight="600">{v:,}</tspan> {label}'))
+    y += 28 * ((len(footer) - 1) // 2) if footer else 0
     y += 22
     x = 28.0
     out.append('<clipPath id="langs"><rect x="28" y="{0}" width="544" height="10" rx="5"/></clipPath>'
@@ -166,13 +169,20 @@ def card(projects, merged, letter, score, footer, langs, rows=7):
     return "\n".join(frame + out + ["</svg>"]) + "\n"
 
 
+def year_total(year):
+    """The number the profile's activity chart shows for a calendar year."""
+    return gql("""query($u: String!, $from: DateTime!, $to: DateTime!) { user(login: $u) {
+      contributionsCollection(from: $from, to: $to) { contributionCalendar { totalContributions } } } }""",
+               u=USER, **{"from": f"{year}-01-01T00:00:00Z", "to": f"{year}-12-31T23:59:59Z"}
+               )["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+
+
 def main():
     u = gql("""query($u: String!) { user(login: $u) {
       followers { totalCount }
       pullRequests { totalCount }
       issues { totalCount }
-      contributionsCollection { totalCommitContributions totalPullRequestReviewContributions
-        contributionCalendar { totalContributions } }
+      contributionsCollection { totalCommitContributions totalPullRequestReviewContributions }
       repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
         totalCount
         nodes { stargazerCount languages(first: 10) { edges { size node { name color } } } } } } }""",
@@ -194,9 +204,9 @@ def main():
             colors[name] = e["node"]["color"] or "#8b949e"
     total = sum(sizes.values()) or 1
     langs = sorted(sizes, key=sizes.get, reverse=True)[:6]
-    # the same total as the activity chart on the profile
-    total_year = u["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-    footer = [(total_year, "contributions this year"), (u["issues"]["totalCount"], "issues opened")]
+    year = datetime.now(timezone.utc).year
+    footer = [(year_total(y), f"contributions in {y}") for y in (year - 1, year)]
+    footer.append((u["issues"]["totalCount"], "issues opened"))
     svg = card(projects, merged, letter, 100 - top, footer, [(n, sizes[n] / total, colors[n]) for n in langs])
     with open("stats.svg", "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
