@@ -55,13 +55,13 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 <!-- contributions:start -->
 | Project | Merged | Open | Issues |
 |:--|--:|--:|--:|
+| [soxoj/maigret](https://github.com/soxoj/maigret) | 5 | 2 | 5 |
+| [nicolargo/glances](https://github.com/nicolargo/glances) | 5 | 1 | 6 |
 | [Signify5/Sign-app](https://github.com/Signify5/Sign-app) | 5 | - | - |
 | [caronc/apprise](https://github.com/caronc/apprise) | 4 | 3 | 8 |
-| [soxoj/maigret](https://github.com/soxoj/maigret) | 3 | 4 | 5 |
-| [nicolargo/glances](https://github.com/nicolargo/glances) | 3 | 3 | 6 |
+| [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) | 2 | 3 | 6 |
 | [apache/caldera](https://github.com/apache/caldera) | 2 | - | 15 |
 | [jesdga95/basalt](https://github.com/jesdga95/basalt) | 2 | - | 1 |
-| [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) | 1 | 4 | 6 |
 | [sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) | - | 4 | 1 |
 | [ShrimpCryptid/Secret-Hitler-Online](https://github.com/ShrimpCryptid/Secret-Hitler-Online) | - | 2 | - |
 | [dask/dask](https://github.com/dask/dask) | - | 1 | - |
@@ -71,6 +71,18 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 
 <details>
 <summary>Every PR and issue number</summary>
+
+**soxoj/maigret**
+
+- Merged PRs: [#4027](https://github.com/soxoj/maigret/pull/4027), [#4029](https://github.com/soxoj/maigret/pull/4029), [#4035](https://github.com/soxoj/maigret/pull/4035), [#4037](https://github.com/soxoj/maigret/pull/4037), [#4070](https://github.com/soxoj/maigret/pull/4070)
+- Open PRs: [#4025](https://github.com/soxoj/maigret/pull/4025), [#4039](https://github.com/soxoj/maigret/pull/4039)
+- Issues: [#4026](https://github.com/soxoj/maigret/issues/4026), [#4028](https://github.com/soxoj/maigret/issues/4028), [#4034](https://github.com/soxoj/maigret/issues/4034), [#4036](https://github.com/soxoj/maigret/issues/4036), [#4038](https://github.com/soxoj/maigret/issues/4038)
+
+**nicolargo/glances**
+
+- Merged PRs: [#4077](https://github.com/nicolargo/glances/pull/4077), [#4082](https://github.com/nicolargo/glances/pull/4082), [#4084](https://github.com/nicolargo/glances/pull/4084), [#4089](https://github.com/nicolargo/glances/pull/4089), [#4091](https://github.com/nicolargo/glances/pull/4091)
+- Open PRs: [#4080](https://github.com/nicolargo/glances/pull/4080)
+- Issues: [#4076](https://github.com/nicolargo/glances/issues/4076), [#4079](https://github.com/nicolargo/glances/issues/4079), [#4081](https://github.com/nicolargo/glances/issues/4081), [#4083](https://github.com/nicolargo/glances/issues/4083), [#4088](https://github.com/nicolargo/glances/issues/4088), [#4090](https://github.com/nicolargo/glances/issues/4090)
 
 **Signify5/Sign-app**
 
@@ -82,17 +94,11 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 - Open PRs: [#2132](https://github.com/caronc/apprise/pull/2132), [#2134](https://github.com/caronc/apprise/pull/2134), [#2136](https://github.com/caronc/apprise/pull/2136)
 - Issues: [#2126](https://github.com/caronc/apprise/issues/2126), [#2128](https://github.com/caronc/apprise/issues/2128), [#2131](https://github.com/caronc/apprise/issues/2131), [#2133](https://github.com/caronc/apprise/issues/2133), [#2135](https://github.com/caronc/apprise/issues/2135), [#2137](https://github.com/caronc/apprise/issues/2137), [#2140](https://github.com/caronc/apprise/issues/2140), [#2142](https://github.com/caronc/apprise/issues/2142)
 
-**soxoj/maigret**
+**mitmproxy/mitmproxy**
 
-- Merged PRs: [#4027](https://github.com/soxoj/maigret/pull/4027), [#4035](https://github.com/soxoj/maigret/pull/4035), [#4037](https://github.com/soxoj/maigret/pull/4037)
-- Open PRs: [#4025](https://github.com/soxoj/maigret/pull/4025), [#4029](https://github.com/soxoj/maigret/pull/4029), [#4039](https://github.com/soxoj/maigret/pull/4039), [#4070](https://github.com/soxoj/maigret/pull/4070)
-- Issues: [#4026](https://github.com/soxoj/maigret/issues/4026), [#4028](https://github.com/soxoj/maigret/issues/4028), [#4034](https://github.com/soxoj/maigret/issues/4034), [#4036](https://github.com/soxoj/maigret/issues/4036), [#4038](https://github.com/soxoj/maigret/issues/4038)
-
-**nicolargo/glances**
-
-- Merged PRs: [#4077](https://github.com/nicolargo/glances/pull/4077), [#4082](https://github.com/nicolargo/glances/pull/4082), [#4089](https://github.com/nicolargo/glances/pull/4089)
-- Open PRs: [#4080](https://github.com/nicolargo/glances/pull/4080), [#4084](https://github.com/nicolargo/glances/pull/4084), [#4091](https://github.com/nicolargo/glances/pull/4091)
-- Issues: [#4076](https://github.com/nicolargo/glances/issues/4076), [#4079](https://github.com/nicolargo/glances/issues/4079), [#4081](https://github.com/nicolargo/glances/issues/4081), [#4083](https://github.com/nicolargo/glances/issues/4083), [#4088](https://github.com/nicolargo/glances/issues/4088), [#4090](https://github.com/nicolargo/glances/issues/4090)
+- Merged PRs: [#8755](https://github.com/mitmproxy/mitmproxy/pull/8755), [#8795](https://github.com/mitmproxy/mitmproxy/pull/8795)
+- Open PRs: [#8791](https://github.com/mitmproxy/mitmproxy/pull/8791), [#8793](https://github.com/mitmproxy/mitmproxy/pull/8793), [#8797](https://github.com/mitmproxy/mitmproxy/pull/8797)
+- Issues: [#8754](https://github.com/mitmproxy/mitmproxy/issues/8754), [#8790](https://github.com/mitmproxy/mitmproxy/issues/8790), [#8792](https://github.com/mitmproxy/mitmproxy/issues/8792), [#8794](https://github.com/mitmproxy/mitmproxy/issues/8794), [#8796](https://github.com/mitmproxy/mitmproxy/issues/8796), [#8798](https://github.com/mitmproxy/mitmproxy/issues/8798)
 
 **apache/caldera**
 
@@ -103,12 +109,6 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 
 - Merged PRs: [#5126](https://github.com/jesdga95/basalt/pull/5126), [#5678](https://github.com/jesdga95/basalt/pull/5678)
 - Issues: [#5125](https://github.com/jesdga95/basalt/issues/5125)
-
-**mitmproxy/mitmproxy**
-
-- Merged PRs: [#8755](https://github.com/mitmproxy/mitmproxy/pull/8755)
-- Open PRs: [#8791](https://github.com/mitmproxy/mitmproxy/pull/8791), [#8793](https://github.com/mitmproxy/mitmproxy/pull/8793), [#8795](https://github.com/mitmproxy/mitmproxy/pull/8795), [#8797](https://github.com/mitmproxy/mitmproxy/pull/8797)
-- Issues: [#8754](https://github.com/mitmproxy/mitmproxy/issues/8754), [#8790](https://github.com/mitmproxy/mitmproxy/issues/8790), [#8792](https://github.com/mitmproxy/mitmproxy/issues/8792), [#8794](https://github.com/mitmproxy/mitmproxy/issues/8794), [#8796](https://github.com/mitmproxy/mitmproxy/issues/8796), [#8798](https://github.com/mitmproxy/mitmproxy/issues/8798)
 
 **sherlock-project/sherlock**
 
