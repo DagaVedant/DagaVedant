@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DagaVedant?tab=repositories"><img src="https://img.shields.io/badge/Repos-28-blue?style=flat-square&logo=github" alt="Repos"></a>
+  <a href="https://github.com/DagaVedant?tab=repositories"><img src="https://img.shields.io/badge/Repos-32-blue?style=flat-square&logo=github" alt="Repos"></a>
   <img src="https://komarev.com/ghpvc/?username=DagaVedant&style=flat-square&color=blue" alt="Profile views">
 </p>
 
@@ -56,13 +56,14 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 | Project | Merged | Open | Issues |
 |:--|--:|--:|--:|
 | [Signify5/Sign-app](https://github.com/Signify5/Sign-app) | 5 | - | - |
+| [caronc/apprise](https://github.com/caronc/apprise) | 4 | 3 | 8 |
 | [soxoj/maigret](https://github.com/soxoj/maigret) | 3 | 4 | 5 |
 | [nicolargo/glances](https://github.com/nicolargo/glances) | 3 | 3 | 6 |
 | [apache/caldera](https://github.com/apache/caldera) | 2 | - | 15 |
 | [jesdga95/basalt](https://github.com/jesdga95/basalt) | 2 | - | 1 |
-| [caronc/apprise](https://github.com/caronc/apprise) | 1 | 6 | 8 |
 | [mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy) | 1 | 4 | 6 |
 | [sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) | - | 4 | 1 |
+| [ShrimpCryptid/Secret-Hitler-Online](https://github.com/ShrimpCryptid/Secret-Hitler-Online) | - | 2 | - |
 | [dask/dask](https://github.com/dask/dask) | - | 1 | - |
 | [honojs/hono](https://github.com/honojs/hono) | - | - | 3 |
 | [locustio/locust](https://github.com/locustio/locust) | - | - | 1 |
@@ -74,6 +75,12 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 **Signify5/Sign-app**
 
 - Merged PRs: [#1](https://github.com/Signify5/Sign-app/pull/1), [#2](https://github.com/Signify5/Sign-app/pull/2), [#3](https://github.com/Signify5/Sign-app/pull/3), [#5](https://github.com/Signify5/Sign-app/pull/5), [#16](https://github.com/Signify5/Sign-app/pull/16)
+
+**caronc/apprise**
+
+- Merged PRs: [#2127](https://github.com/caronc/apprise/pull/2127), [#2138](https://github.com/caronc/apprise/pull/2138), [#2141](https://github.com/caronc/apprise/pull/2141), [#2143](https://github.com/caronc/apprise/pull/2143)
+- Open PRs: [#2132](https://github.com/caronc/apprise/pull/2132), [#2134](https://github.com/caronc/apprise/pull/2134), [#2136](https://github.com/caronc/apprise/pull/2136)
+- Issues: [#2126](https://github.com/caronc/apprise/issues/2126), [#2128](https://github.com/caronc/apprise/issues/2128), [#2131](https://github.com/caronc/apprise/issues/2131), [#2133](https://github.com/caronc/apprise/issues/2133), [#2135](https://github.com/caronc/apprise/issues/2135), [#2137](https://github.com/caronc/apprise/issues/2137), [#2140](https://github.com/caronc/apprise/issues/2140), [#2142](https://github.com/caronc/apprise/issues/2142)
 
 **soxoj/maigret**
 
@@ -97,12 +104,6 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 - Merged PRs: [#5126](https://github.com/jesdga95/basalt/pull/5126), [#5678](https://github.com/jesdga95/basalt/pull/5678)
 - Issues: [#5125](https://github.com/jesdga95/basalt/issues/5125)
 
-**caronc/apprise**
-
-- Merged PRs: [#2143](https://github.com/caronc/apprise/pull/2143)
-- Open PRs: [#2127](https://github.com/caronc/apprise/pull/2127), [#2132](https://github.com/caronc/apprise/pull/2132), [#2134](https://github.com/caronc/apprise/pull/2134), [#2136](https://github.com/caronc/apprise/pull/2136), [#2138](https://github.com/caronc/apprise/pull/2138), [#2141](https://github.com/caronc/apprise/pull/2141)
-- Issues: [#2126](https://github.com/caronc/apprise/issues/2126), [#2128](https://github.com/caronc/apprise/issues/2128), [#2131](https://github.com/caronc/apprise/issues/2131), [#2133](https://github.com/caronc/apprise/issues/2133), [#2135](https://github.com/caronc/apprise/issues/2135), [#2137](https://github.com/caronc/apprise/issues/2137), [#2140](https://github.com/caronc/apprise/issues/2140), [#2142](https://github.com/caronc/apprise/issues/2142)
-
 **mitmproxy/mitmproxy**
 
 - Merged PRs: [#8755](https://github.com/mitmproxy/mitmproxy/pull/8755)
@@ -113,6 +114,10 @@ I build across AI/ML, deep learning, full stack, and embedded systems. Right now
 
 - Open PRs: [#3413](https://github.com/sherlock-project/sherlock/pull/3413), [#3414](https://github.com/sherlock-project/sherlock/pull/3414), [#3464](https://github.com/sherlock-project/sherlock/pull/3464), [#3475](https://github.com/sherlock-project/sherlock/pull/3475)
 - Issues: [#3463](https://github.com/sherlock-project/sherlock/issues/3463)
+
+**ShrimpCryptid/Secret-Hitler-Online**
+
+- Open PRs: [#212](https://github.com/ShrimpCryptid/Secret-Hitler-Online/pull/212), [#213](https://github.com/ShrimpCryptid/Secret-Hitler-Online/pull/213)
 
 **dask/dask**
 

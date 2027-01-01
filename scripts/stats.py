@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import urllib.request
 from collections import Counter
 from html import escape
@@ -85,7 +86,7 @@ def contributions():
     return "\n".join(out + ["</details>"])
 
 
-def write_readme(table):
+def write_readme(table, repo_count):
     start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
     with open("README.md", encoding="utf-8", newline="") as f:
         text = f.read()
@@ -93,7 +94,8 @@ def write_readme(table):
     head, rest = text.split(start)
     tail = rest.split(end)[1]
     with open("README.md", "w", encoding="utf-8", newline="") as f:
-        f.write(head + start + nl + table.replace("\n", nl) + nl + end + tail)
+        text = head + start + nl + table.replace("\n", nl) + nl + end + tail
+        f.write(re.sub(r"badge/Repos-\d+-", f"badge/Repos-{repo_count}-", text))
 
 
 MERGE_ICON = ("M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 "
@@ -195,7 +197,7 @@ def main():
     svg = card(projects, merged, letter, 100 - top, footer, [(n, sizes[n] / total, colors[n]) for n in langs])
     with open("stats.svg", "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
-    write_readme(contributions())
+    write_readme(contributions(), u["repositories"]["totalCount"])
     print(letter, round(top, 1), projects, footer, langs)
 
 
